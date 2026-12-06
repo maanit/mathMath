@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>היקף ושטח מעגל - 3. הנוסחאות ותרגול הצבה</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/circle-app.css">
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="bg-gradient-to-l from-indigo-950 via-blue-900 to-teal-800 text-white px-3 pt-2.5 pb-2 sticky top-0 z-30 shadow-md">
+      <div class="flex items-center justify-between gap-2 mb-1.5">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="text-lg">⭕</span>
+          <h1 class="text-base font-bold truncate">היקף ושטח מעגל</h1>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="pageBadge" class="bg-white/20 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">דף 3 מתוך 6</span>
+          <span id="totalProgressBadge" class="bg-emerald-500/30 border border-emerald-300/40 text-emerald-100 text-xs font-bold px-2 py-0.5 rounded-full">0/10</span>
+        </div>
+      </div>
+      <div class="w-full h-1 bg-indigo-950/70 rounded-full overflow-hidden mb-2">
+        <div id="topProgressBar" class="h-full bg-gradient-to-l from-emerald-400 to-amber-300 transition-all duration-300" style="width: 16%"></div>
+      </div>
+      <nav id="topNavPills" class="flex items-center gap-1 overflow-x-auto no-scrollbar" aria-label="ניווט דפים"></nav>
+    </header>
+
+    <main class="flex-1 px-3 py-2.5">
+      <div class="space-y-2.5">
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-3">
+          <h2 class="text-sm font-bold text-indigo-950 mb-2">3. הנוסחאות ותרגול הצבה (<span class="math-ltr">&pi; &approx; 3.14</span>)</h2>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="bg-blue-50 border-2 border-blue-300 rounded-xl p-2.5 text-center">
+              <div class="text-xs font-bold text-blue-800 mb-1">היקף מעגל (P)</div>
+              <div class="text-lg font-extrabold text-blue-950 math-ltr">P = 2 &middot; &pi; &middot; r</div>
+              <div class="text-xs font-bold text-blue-700 math-ltr mt-0.5">וגם: P = &pi; &middot; d</div>
+            </div>
+            <div class="bg-emerald-50 border-2 border-emerald-300 rounded-xl p-2.5 text-center">
+              <div class="text-xs font-bold text-emerald-800 mb-1">שטח מעגל (S)</div>
+              <div class="text-lg font-extrabold text-emerald-950 math-ltr">S = &pi; &middot; r&sup2;</div>
+              <div class="text-xs font-bold text-emerald-700 math-ltr mt-0.5">S = &pi; &middot; r &middot; r</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white rounded-2xl border-2 border-indigo-200 shadow-xs p-3">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <h3 class="text-sm font-bold text-indigo-950">🧮 הציבו את הנתון בנוסחה וחשבו</h3>
+            <button type="button" onclick="nextFormulaExercise()"
+              class="bg-indigo-100 hover:bg-indigo-200 text-indigo-900 font-bold text-xs px-2.5 py-1 rounded-lg transition-all cursor-pointer">
+              🔄 תרגיל חדש
+            </button>
+          </div>
+
+          <div class="bg-sky-50 border border-sky-200 rounded-lg px-2.5 py-1 text-[11px] font-bold text-sky-900 text-center mb-2">
+            💡 ניתן להיעזר במחשבון לחישוב
+          </div>
+
+          <div id="formulaPromptBox" class="bg-amber-50 border-2 border-amber-300 rounded-xl px-3 py-2 text-xs font-bold text-amber-950 mb-2.5 text-center leading-relaxed"></div>
+
+          <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-2.5 mb-2">
+            <div class="text-xs font-bold text-blue-900 mb-1.5">א. חישוב היקף (<span class="math-ltr">P = 2 &middot; &pi; &middot; r</span>):</div>
+            <div dir="ltr" class="flex flex-wrap items-end justify-center gap-1.5 text-sm font-extrabold text-slate-800">
+              <span class="pb-1.5">P = 2 &times; 3.14 &times;</span>
+              <div class="flex flex-col items-center">
+                <span dir="rtl" class="text-[10px] font-bold text-blue-800 mb-0.5">הציבו r</span>
+                <input id="inpPerimR" type="text" inputmode="decimal" placeholder="r"
+                  class="w-16 text-center py-1 px-1 bg-white border-2 border-blue-400 rounded-lg text-blue-950 font-extrabold text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              </div>
+              <span class="pb-1.5">=</span>
+              <div class="flex flex-col items-center">
+                <span dir="rtl" class="text-[10px] font-bold text-blue-800 mb-0.5">תוצאה סופית</span>
+                <input id="inpPerimAns" type="text" inputmode="decimal" placeholder="היקף"
+                  class="w-24 text-center py-1 px-1 bg-white border-2 border-blue-400 rounded-lg text-blue-950 font-extrabold text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              </div>
+              <span dir="rtl" class="text-xs font-bold text-slate-600 pb-2">ס"מ</span>
+            </div>
+            <div id="fbPerimFormula" class="hidden mt-1.5 text-xs font-bold text-right rounded-lg px-2.5 py-1.5 leading-relaxed"></div>
+          </div>
+
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-2.5 mb-2.5">
+            <div class="text-xs font-bold text-emerald-900 mb-1.5">ב. חישוב שטח (<span class="math-ltr">S = &pi; &middot; r&sup2;</span>):</div>
+            <div dir="ltr" class="flex flex-wrap items-end justify-center gap-1.5 text-sm font-extrabold text-slate-800">
+              <span class="pb-1.5">S = 3.14 &times; (</span>
+              <div class="flex flex-col items-center">
+                <span dir="rtl" class="text-[10px] font-bold text-emerald-800 mb-0.5">הציבו r</span>
+                <input id="inpAreaR" type="text" inputmode="decimal" placeholder="r"
+                  class="w-16 text-center py-1 px-1 bg-white border-2 border-emerald-400 rounded-lg text-emerald-950 font-extrabold text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              </div>
+              <span class="pb-1.5">)&sup2; =</span>
+              <div class="flex flex-col items-center">
+                <span dir="rtl" class="text-[10px] font-bold text-emerald-800 mb-0.5">תוצאה סופית</span>
+                <input id="inpAreaAns" type="text" inputmode="decimal" placeholder="שטח"
+                  class="w-24 text-center py-1 px-1 bg-white border-2 border-emerald-400 rounded-lg text-emerald-950 font-extrabold text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              </div>
+              <span dir="rtl" class="text-xs font-bold text-slate-600 pb-2">סמ"ר</span>
+            </div>
+            <div id="fbAreaFormula" class="hidden mt-1.5 text-xs font-bold text-right rounded-lg px-2.5 py-1.5 leading-relaxed"></div>
+          </div>
+
+          <button type="button" onclick="checkFormulaExercise()"
+            class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl shadow-2xs transition-all cursor-pointer">
+            בדוק הצבה וחישוב ✔
+          </button>
+        </section>
+      </div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 px-3 py-2 sticky bottom-0 z-30">
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" id="prevBtn" class="px-3.5 py-2 rounded-xl font-bold text-xs bg-slate-200 hover:bg-slate-300 text-slate-800 disabled:opacity-40 disabled:pointer-events-none transition-all flex items-center gap-1 cursor-pointer">
+          <span>הקודם</span><span>&rarr;</span>
+        </button>
+        <span id="footerStepLabel" class="text-xs font-bold text-slate-700 truncate"></span>
+        <button type="button" id="nextBtn" class="px-3.5 py-2 rounded-xl font-bold text-xs bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-40 disabled:pointer-events-none transition-all flex items-center gap-1 cursor-pointer">
+          <span>&larr;</span><span>הבא</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/page2-formulas.js"></script>
+</body>
+</html>

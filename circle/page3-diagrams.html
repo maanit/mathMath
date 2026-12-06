@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>היקף ושטח מעגל - 4. תרגול שרטוטי מעגל</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/circle-app.css">
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="bg-gradient-to-l from-indigo-950 via-blue-900 to-teal-800 text-white px-3 pt-2.5 pb-2 sticky top-0 z-30 shadow-md">
+      <div class="flex items-center justify-between gap-2 mb-1.5">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="text-lg">⭕</span>
+          <h1 class="text-base font-bold truncate">היקף ושטח מעגל</h1>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="pageBadge" class="bg-white/20 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">דף 4 מתוך 6</span>
+          <span id="totalProgressBadge" class="bg-emerald-500/30 border border-emerald-300/40 text-emerald-100 text-xs font-bold px-2 py-0.5 rounded-full">0/10</span>
+        </div>
+      </div>
+      <div class="w-full h-1 bg-indigo-950/70 rounded-full overflow-hidden mb-2">
+        <div id="topProgressBar" class="h-full bg-gradient-to-l from-emerald-400 to-amber-300 transition-all duration-300" style="width: 16%"></div>
+      </div>
+      <nav id="topNavPills" class="flex items-center gap-1 overflow-x-auto no-scrollbar" aria-label="ניווט דפים"></nav>
+    </header>
+
+    <main class="flex-1 px-3 py-2.5">
+      <section class="bg-white rounded-2xl border-2 border-teal-300 shadow-xs p-3">
+        <div class="flex items-center justify-between gap-1 mb-1.5">
+          <div>
+            <h2 class="text-sm font-bold text-teal-950">4. תרגול שרטוטי מעגל: חישוב היקף ושטח</h2>
+            <p class="text-[11px] text-slate-500">חשבו היקף ושטח לפי הרדיוס או הקוטר שבשרטוט (<span class="math-ltr">&pi; &approx; 3.14</span>)</p>
+          </div>
+          <button type="button" onclick="nextDiagramProblem()"
+            class="bg-teal-100 hover:bg-teal-200 text-teal-950 font-bold text-xs px-2.5 py-1 rounded-lg transition-all shrink-0 cursor-pointer">
+            🔄 נתונים חדשים
+          </button>
+        </div>
+
+        <div class="bg-sky-50 border border-sky-200 rounded-lg px-2.5 py-1 text-[11px] font-bold text-sky-900 text-center mb-2">
+          💡 ניתן להיעזר במחשבון לחישוב
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5 mb-2.5">
+          <button type="button" id="diagTab_0" onclick="selectDiagramType(0)"
+            class="py-1.5 px-2 rounded-lg text-xs font-bold border transition-all text-center cursor-pointer">
+            1. שרטוט עם רדיוס (<span class="math-ltr">r</span>)
+          </button>
+          <button type="button" id="diagTab_1" onclick="selectDiagramType(1)"
+            class="py-1.5 px-2 rounded-lg text-xs font-bold border transition-all text-center cursor-pointer">
+            2. שרטוט עם קוטר (<span class="math-ltr">d</span>)
+          </button>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2 mb-2.5 flex flex-col items-center">
+          <svg id="diagSvg" viewBox="0 0 280 156" class="w-full max-w-[270px] h-36 overflow-visible"></svg>
+        </div>
+
+        <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-2.5 mb-2.5">
+          <div id="diagQuestionText" class="text-xs font-bold text-indigo-950 mb-2 leading-snug"></div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label id="diagLabel1" for="diagInput1" class="block text-[11px] font-bold text-slate-700 mb-1"></label>
+              <div class="flex items-center gap-1">
+                <input id="diagInput1" type="text" inputmode="decimal" placeholder="הקלידו היקף"
+                  class="w-full text-center py-1.5 px-2 bg-white border-2 border-indigo-300 rounded-lg text-sm font-extrabold text-indigo-950 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <span class="text-xs font-bold text-slate-600 shrink-0">ס"מ</span>
+              </div>
+            </div>
+            <div>
+              <label id="diagLabel2" for="diagInput2" class="block text-[11px] font-bold text-slate-700 mb-1"></label>
+              <div class="flex items-center gap-1">
+                <input id="diagInput2" type="text" inputmode="decimal" placeholder="הקלידו שטח"
+                  class="w-full text-center py-1.5 px-2 bg-white border-2 border-indigo-300 rounded-lg text-sm font-extrabold text-indigo-950 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <span class="text-xs font-bold text-slate-600 shrink-0">סמ"ר</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" onclick="checkDiagramExercise()"
+          class="w-full bg-teal-600 hover:bg-teal-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl shadow-2xs transition-all cursor-pointer">
+          בדוק היקף ושטח וראה שלבי פתרון ✔
+        </button>
+
+        <div id="diagFeedbackBox" class="hidden mt-2.5 rounded-xl p-2.5 text-xs leading-relaxed"></div>
+      </section>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 px-3 py-2 sticky bottom-0 z-30">
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" id="prevBtn" class="px-3.5 py-2 rounded-xl font-bold text-xs bg-slate-200 hover:bg-slate-300 text-slate-800 disabled:opacity-40 disabled:pointer-events-none transition-all flex items-center gap-1 cursor-pointer">
+          <span>הקודם</span><span>&rarr;</span>
+        </button>
+        <span id="footerStepLabel" class="text-xs font-bold text-slate-700 truncate"></span>
+        <button type="button" id="nextBtn" class="px-3.5 py-2 rounded-xl font-bold text-xs bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-40 disabled:pointer-events-none transition-all flex items-center gap-1 cursor-pointer">
+          <span>&larr;</span><span>הבא</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/page3-diagrams.js"></script>
+</body>
+</html>

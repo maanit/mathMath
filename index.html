@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מתמטיקה בכיתה | יישומים ומצגות למורים</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header canva-header">
+    <div class="wrap header-inner">
+      <a class="brand canva-link" href="#top" aria-label="מתמטיקה בכיתה — חזרה לראש העמוד">
+        <span class="brand-mark">∑</span>
+        <span>מתמטיקה בכיתה</span>
+      </a>
+      <nav class="top-nav canva-menu" aria-label="ניווט ראשי">
+        <a class="canva-link" href="#library">נושאים</a>
+        <a class="canva-link" href="#how">עזרה בניווט</a>
+        <a class="nav-cta canva-link" href="#library">למאגר ←</a>
+      </nav>
+    </div>
+    <nav class="topic-nav canva-menu" aria-label="נושאי מתמטיקה">
+      <div class="wrap topic-nav-inner">
+        <a class="canva-link" href="#library" data-topic="all" aria-current="true">כל הנושאים</a>
+        <a class="canva-link" href="#library" data-topic="שברים">שברים</a>
+        <a class="canva-link" href="#library" data-topic="גאומטריה">גאומטריה</a>
+        <a class="canva-link" href="#library" data-topic="פונקציות">פונקציות</a>
+        <a class="canva-link" href="#library" data-topic="אחוזים">אחוזים</a>
+        <a class="canva-link" href="#library" data-topic="כפל">כפל</a>
+        <a class="canva-link" href="#library" data-topic="אלגברה">אלגברה</a>
+        <a class="canva-link" href="#library" data-topic="הסתברות">הסתברות</a>
+        <a class="canva-link" href="#library" data-topic="טריגונומטריה">טריגונומטריה</a>
+        <a class="canva-link" href="#library" data-topic="סטטיסטיקה">סטטיסטיקה</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero canva-banner" aria-labelledby="hero-title">
+      <span class="math-spark spark-a" aria-hidden="true">√</span>
+      <span class="math-spark spark-b" aria-hidden="true">∑</span>
+      <span class="math-spark spark-c" aria-hidden="true">÷</span>
+      <span class="math-spark spark-d" aria-hidden="true">∠</span>
+      <span class="math-spark spark-e" aria-hidden="true">−</span>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="math-trail" aria-hidden="true">
+            <span>+</span><span>−</span><span>×</span><span>÷</span><span>=</span><span>π</span><span>√</span>
+          </div>
+          <h1 id="hero-title">מתמטיקה</h1>
+          <p>בחרו נושא או חפשו חומר.</p>
+          <div class="hero-search">
+            <i data-lucide="search" aria-hidden="true"></i>
+            <input id="search-input" class="canva-input" type="search" aria-label="חיפוש חומרים" placeholder="חיפוש נושא או חומר">
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-board">
+            <div class="art-top">
+              <i></i><i></i><i></i>
+            </div>
+            <div class="art-formula">x² + y² = ?</div>
+            <div class="art-graph">
+              <svg viewBox="0 0 200 70" preserveAspectRatio="none">
+                <path d="M0 61 Q35 58 56 44 T105 40 T154 21 T200 4" fill="none" stroke="#14aaa2" stroke-width="4" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+          <div class="float-chip chip-one">π</div>
+          <div class="float-chip chip-two">△ 45°</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="library" class="library canva-section" aria-labelledby="library-title">
+      <div class="wrap">
+        <div class="section-top">
+          <div>
+            <h2 id="library-title">מאגר החומרים</h2>
+            <p class="section-sub">סננו לפי סוג ושכבת גיל.</p>
+          </div>
+          <span id="result-count" class="count" aria-live="polite"></span>
+        </div>
+        <div class="filters">
+          <div class="tabs canva-tabs" role="group" aria-label="סוג חומר">
+            <button class="tab canva-button active" type="button" data-type="all" aria-pressed="true">כל החומרים</button>
+            <button class="tab canva-button" type="button" data-type="app" aria-pressed="false">יישומים</button>
+            <button class="tab canva-button" type="button" data-type="slides" aria-pressed="false">מצגות</button>
+          </div>
+          <div class="select-wrap">
+            <label for="grade-filter">שכבת גיל</label>
+            <select id="grade-filter" class="canva-dropdown">
+              <option value="all">כל השכבות</option>
+              <option value="יסודי">יסודי</option>
+              <option value="חטיבת ביניים">חטיבת ביניים</option>
+              <option value="תיכון">תיכון</option>
+            </select>
+          </div>
+        </div>
+        <div id="resource-grid" class="grid" aria-live="polite"></div>
+        <div id="empty-state" class="empty canva-panel" hidden>
+          <h3>לא נמצאו חומרים מתאימים</h3>
+          <p>שנו חיפוש או סינון.</p>
+          <button id="reset-filters" class="reset-btn canva-button" type="button">ניקוי סינון</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="how canva-section" aria-labelledby="how-title">
+      <div class="wrap how-inner">
+        <div>
+          <h2 id="how-title">עזרה בניווט</h2>
+          <p>בחרו נושא למעלה, סננו לפי סוג ושכבת גיל, או השתמשו בחיפוש.</p>
+        </div>
+        <div class="how-icon">
+          <i data-lucide="presentation" aria-hidden="true"></i>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="canva-footer">
+    <div class="wrap footer-inner">
+      <span>מתמטיקה בכיתה</span>
+    </div>
+  </footer>
+
+  <div id="modal-backdrop" class="modal-backdrop" role="presentation">
+    <div class="modal canva-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="modal-close" class="modal-close canva-button" type="button" aria-label="סגירת חלונית">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+      <span id="modal-tag" class="modal-tag canva-tag"></span>
+      <h2 id="modal-title"></h2>
+      <p id="modal-desc"></p>
+      <div class="modal-detail">
+        <strong>רעיון לפעילות בכיתה</strong>
+        <p id="modal-activity"></p>
+      </div>
+      <p class="modal-note">כרטיס מידע בלבד; אין קובץ מצורף.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

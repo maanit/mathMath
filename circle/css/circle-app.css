@@ -1,0 +1,53 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Assistant', sans-serif;
+  background-color: #e2e8f0;
+  color: #1e293b;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-heading {
+  font-family: 'Rubik', sans-serif;
+}
+
+.mobile-shell {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 0 28px rgba(15, 23, 42, 0.14);
+}
+
+.math-ltr {
+  direction: ltr;
+  display: inline-block;
+  unicode-bidi: isolate;
+}
+
+input[type="range"] {
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  touch-action: pan-y;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
